@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+<meta name="theme-color" content="#cd1417">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>НЕ ЗАПЛАТИЛ — бег по Ассинтезии</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/addons/": "./vendor/addons/"
+} }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="paperGrain" aria-hidden="true"></div>
+  <canvas id="effects" aria-hidden="true"></canvas>
+
+  <div id="hud" hidden>
+    <div class="hud-top">
+      <div class="scoreboard">
+        <div class="roll-ticket">РУЛОНОВ: <b id="rolls">0</b></div>
+        <div class="score-meta"><b id="score">0</b> ОЧКОВ</div>
+      </div>
+      <div class="hud-right">
+        <div id="best" class="best"></div>
+        <button id="btnPause" class="iconbtn" aria-label="Пауза">II</button>
+        <div id="combo" class="combo"></div>
+      </div>
+    </div>
+
+    <div class="hud-center">
+      <div id="chips" class="chips"></div>
+      <div id="streak" class="streak-ticket" hidden>
+        <span>СЕРИЯ <b id="streakCount">0</b></span>
+        <strong id="mult">×1</strong>
+        <i id="streakFill" aria-hidden="true"></i>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div id="trainingCue" class="training-cue" hidden>
+        <span id="trainingStep" class="training-step"></span>
+        <b id="trainingIcon" aria-hidden="true"></b>
+        <span id="trainingKey" class="key-hint"></span>
+        <span id="trainingTouch" class="touch-hint"></span>
+      </div>
+      <div id="chase" class="chase">
+        <div class="chase-top">
+          <span id="chaseWord" class="chase-word">ОПЛАТИТЕ! 50 ₽</span>
+          <b id="gapText" class="chase-gap">15 М</b>
+        </div>
+        <div class="chase-bar"><i id="gapFill"></i></div>
+      </div>
+      <div id="goal" class="goal"><span>ДО БЕСПЛАТНОГО WC</span> <b id="goalDistance">2 000 М</b></div>
+      <div class="status-line">
+        <div id="district" class="district"></div>
+        <div id="toast" class="toast"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="edgeCue" class="edge-cue" aria-hidden="true"></div>
+  <div id="fade" aria-hidden="true"></div>
+  <div id="frost" aria-hidden="true"></div>
+  <div id="sceneNote" class="scene-note" hidden><span id="sceneText"></span><button id="skipScene" type="button">ПРОПУСТИТЬ</button></div>
+
+  <div id="menu" class="screen" hidden>
+    <div class="brand">
+      <span class="brand-top">АССИНТЕЗИЯ ГОРОДА</span>
+      <h1><span>НЕ</span><span>ЗАПЛАТИЛ</span></h1>
+      <p class="tagline">Андрею нужно добежать до бесплатного туалета</p>
+    </div>
+    <div class="menu-actions">
+      <div class="hints">
+        <div class="hint"><b>← →</b><span class="key-hint">Полоса</span><span class="touch-hint">Свайп вбок</span></div>
+        <div class="hint"><b>↑</b><span class="key-hint">Прыжок</span><span class="touch-hint">Тап / вверх</span></div>
+        <div class="hint"><b>↓</b><span class="key-hint">Подкат</span><span class="touch-hint">Свайп вниз</span></div>
+      </div>
+      <div id="levelSelect" class="level-select" role="group" aria-label="Маршрут">
+        <button type="button" class="level-choice" data-level="city" aria-pressed="true">По городу</button>
+        <button type="button" class="level-choice" data-level="river" aria-pressed="false">Набережная</button>
+        <button type="button" class="level-choice" data-level="yard" aria-pressed="false">Промзона</button>
+      </div>
+      <div id="menuBest" class="menu-best">ПЕРВЫЙ ЗАБЕГ</div>
+      <button id="btnStart" class="btn primary">БЕЖАТЬ</button>
+      <div class="menu-foot">
+        <button id="btnMute" class="linkbtn"><span id="muteIcon">БЕЗ ЗВУКА</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="screen compact" hidden>
+    <div class="plate">
+      <h2>ПАУЗА</h2>
+      <p class="tagline">кабинка ждёт и считает</p>
+    </div>
+    <button id="btnResume" class="btn primary">ПРОДОЛЖИТЬ</button>
+    <button id="btnRestart" class="btn ghost">ЗАНОВО</button>
+    <button id="btnPauseMenu" type="button" class="linkbtn">К МАРШРУТАМ</button>
+  </div>
+
+  <div id="over" class="screen compact" hidden>
+    <div class="plate over-plate">
+      <h2 id="overTitle">С ВАС 50 ₽</h2>
+      <p id="overSub" class="tagline"></p>
+    </div>
+    <div id="overStats" class="stats"></div>
+    <div id="overFact" class="fact" hidden></div>
+    <button id="btnAgain" class="btn primary">ЕЩЁ РАЗ</button>
+    <button id="btnShare" class="btn ghost">ПОДЕЛИТЬСЯ РЕКОРДОМ</button>
+    <button id="btnOverMenu" type="button" class="linkbtn">К МАРШРУТАМ</button>
+  </div>
+
+  <div id="loading" class="screen compact">
+    <div class="loading-brand">АССИНТЕЗИЯ</div>
+    <div class="loading-track"><i id="loadingBar"></i></div>
+    <div id="loadingText" class="loading-text">Загружаем город…</div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

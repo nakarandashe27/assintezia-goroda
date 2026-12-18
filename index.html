@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#cd1417">
+  <title>Как мы пытались ничего не делать — Ассинтезия города</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="show.css">
+  <link rel="stylesheet" href="remix.css">
+  <script>document.documentElement.classList.toggle('remix', new URLSearchParams(location.search).get('style') !== 'festival');</script>
+  <script src="festival.js" defer></script>
+  <script src="walk.js" defer></script>
+  <script src="show.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#start"><img src="assets/festival/og-02.svg" alt="Открытый город 2026"></a>
+    <nav class="route" aria-label="Главы выступления">
+      <a href="#start">Вход</a>
+      <a href="#work">Процесс</a>
+      <a href="#reel">Работы</a>
+      <a href="#people">Люди</a>
+      <a href="#next">Дальше</a>
+    </nav>
+    <div class="city">
+      <img src="assets/festival/og-01.png" alt="Градостроительный комплекс Москвы">
+      <img src="assets/festival/og-00.png" alt="Департамент градостроительной политики города Москвы">
+    </div>
+  </header>
+  <main>
+    <section class="scene start" id="start" aria-labelledby="start-title">
+      <div class="copy">
+        <p class="kicker">Открытый город 2026<br><b>Архитектура впечатлений</b></p>
+        <h1 id="start-title">Как мы<br>пытались<br><em>ничего</em><br>не делать</h1>
+        <p class="byline">Воркшоп «Ассинтезия города»</p>
+        <a class="action clean" href="#work">Начать показ <span>→</span></a>
+        <button class="action wild" id="run-cut" type="button">Включить со звуком <span>▶</span></button>
+      </div>
+      <div class="poster" aria-hidden="true">
+        <div class="tiles"></div>
+        <img class="elephant" src="assets/festival/og-13.png" alt="">
+        <div class="wild shout">Присаживайтесь.<br>Мы быстро.</div>
+      </div>
+    </section>
+    <section class="scene work" id="work" aria-labelledby="work-title" hidden>
+      <h2 id="work-title">Сколько нужно работать,<br>чтобы не работать?</h2>
+      <div class="process">
+        <ol class="pipeline">
+          <li>Идея</li><li>Сценарий</li><li>Кадры</li>
+          <li>Озвучка</li><li>Монтаж</li><li>Оценка и правки</li>
+        </ol>
+        <button class="action" type="button" data-open="process">Заглянуть в монтаж <span>▶</span></button>
+        <button type="button" class="wild replay">Повторить заставку</button>
+      </div>
+    </section>
+    <section class="scene reel" id="reel" aria-labelledby="reel-title" hidden>
+      <div class="reel-head">
+        <h2 id="reel-title">В поисках волшебной кнопки</h2>
+        <div class="reel-controls">
+          <button class="tool" id="card-prev" type="button" aria-label="Предыдущая карточка">←</button>
+          <button class="tool" id="card-next" type="button" aria-label="Следующая карточка">→</button>
+        </div>
+      </div>
+      <div class="filmstrip" id="filmstrip" role="group" aria-label="Ролики воркшопа"></div>
+      <button class="game-strip" type="button" data-open="game">Сыграть в «Не заплатил» <span>↗</span></button>
+    </section>
+    <section class="scene people" id="people" aria-labelledby="people-title" hidden>
+      <div class="wild dive-intro">
+        <p>Архитектура впечатлений</p>
+        <h2 id="dive-title">Мы <em>глубоко</em><br>погрузились<br>в тему.</h2>
+        <button class="action" id="dive-in" type="button">Насколько глубоко? <span>↓</span></button>
+      </div>
+      <div class="wild dive-poster">
+        <div class="dive-type">
+          <h2 id="deep-title">В&nbsp;общественные<br><em>туалеты.</em></h2>
+          <strong>По самые уши.</strong>
+          <button class="action" id="surface" type="button">Всплыть <span>↑</span></button>
+        </div>
+        <img id="diver" alt="Архитектурный слон в водолазной маске выныривает из унитаза">
+      </div>
+      <div class="copy">
+        <h2 id="people-title">Побочные<br>эффекты<br>автоматизации</h2>
+        <p class="lead">Начинали с картинок. К концу воркшопа часть ребят уже собирала ролики в Codex.</p>
+        <a class="action" href="https://assintezia.ru/#team" target="_blank" rel="noopener">Авторы и работы <span>↗</span></a>
+      </div>
+      <div class="poster" aria-hidden="true">
+        <div class="tiles"></div>
+        <img class="elephant" src="assets/festival/og-32.png" alt="">
+        <div class="wild shout">Зашли на минутку.<br>Вышли с сайтом<br>и игрой.</div>
+      </div>
+    </section>
+    <section class="scene ending" id="next" aria-labelledby="next-title" hidden>
+      <div class="copy">
+        <h2 id="next-title">Эксперимент<br>продолжается</h2>
+        <p class="lead">«Ассинтезия города» — медиа об общественных туалетах. Продолжаем автоматизировать выпуск роликов.</p>
+        <button type="button" class="action" data-open="game">Сыграть здесь <span>→</span></button>
+      </div>
+      <div class="finish">
+        <a class="qr" href="https://assintezia.ru/" target="_blank" rel="noopener">
+          <img src="assets/site-qr.png" alt="QR-код сайта «Ассинтезия города»">
+          <strong>assintezia.ru ↗</strong>
+        </a>
+        <a class="qr" href="https://assintezia-subway.vercel.app/" target="_blank" rel="noopener">
+          <img src="assets/game-qr.png" alt="QR-код игры «Не заплатил»">
+          <strong>Игра «Не заплатил» ↗</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="controls">
+    <button type="button" id="credits">Партнёры фестиваля</button>
+    <div class="pager">
+      <button class="tool" id="previous" type="button" aria-label="Предыдущая глава">←</button>
+      <output id="position" aria-live="polite">01 / 05</output>
+      <button class="tool" id="following" type="button" aria-label="Следующая глава">→</button>
+    </div>
+    <div class="settings">
+      <a id="version" href="?style=remix"><span class="clean">Ремикс ↗</span><span class="wild">Стиль фестиваля ↗</span></a>
+      <button class="tool fullscreen" id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран">⛶</button>
+    </div>
+  </footer>
+  <dialog id="partners" aria-label="Партнёры фестиваля">
+    <form method="dialog"><button class="back">← К докладу</button></form>
+    <div id="partners-list"></div>
+  </dialog>
+  <dialog id="cut" aria-label="Сделайте один ролик">
+    <audio preload="none" src="assets/rush.wav"></audio>
+    <div class="cut-art" aria-hidden="true"></div>
+    <strong id="command"></strong>
+    <button class="back" type="button">Пропустить →</button>
+  </dialog>
+  <dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <button class="back" id="viewer-close" type="button" autofocus><span aria-hidden="true">←</span> К докладу</button>
+      <div class="viewer-pager" id="viewer-pager" role="group" aria-label="Другие работы">
+        <button class="tool" id="viewer-prev" type="button" aria-label="Предыдущая работа">←</button>
+        <button class="tool" id="viewer-next" type="button" aria-label="Следующая работа">→</button>
+      </div>
+    </div>
+    <div class="viewer-body" id="viewer-body">
+      <div class="viewer-media" id="viewer-media"></div>
+      <div class="viewer-copy">
+        <p class="eyebrow" id="viewer-kind"></p>
+        <h2 id="viewer-title"></h2>
+        <p id="viewer-text"></p>
+        <button class="action" id="walk-toggle" type="button" hidden>Пройти по карте</button>
+        <p id="walk-hint" hidden>Проведите по карте или воспользуйтесь ползунком. Линия тянется к ближайшей уборной и меняет натяжение.</p>
+        <a class="viewer-link" id="viewer-link" target="_blank" rel="noopener"></a>
+        <a class="qr" id="game-code" href="https://assintezia-subway.vercel.app/" target="_blank" rel="noopener" hidden>
+          <img src="assets/game-qr.png" alt="QR-код игры"><strong>Играть на телефоне</strong>
+        </a>
+        <p class="media-status" id="media-status" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+  <template id="walk-template">
+    <figure class="walk">
+      <canvas width="840" height="780" aria-hidden="true"></canvas>
+      <label>Положение на маршруте <input type="range" min="0" max="1000" value="255"></label>
+    </figure>
+  </template>
+</body>
+</html>
