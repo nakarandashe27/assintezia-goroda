@@ -35,7 +35,7 @@
         <h1 id="start-title">Как мы<br>пытались<br><em>ничего</em><br>не делать</h1>
         <p class="byline">Воркшоп «Ассинтезия города»</p>
         <a class="action clean" href="#work">Начать показ <span>→</span></a>
-        <button class="action wild" id="run-cut" type="button">Включить со звуком <span>▶</span></button>
+        <button class="action wild" id="run-cut" type="button">Включить со звуком <span>▶ 0:21</span></button>
       </div>
       <div class="poster" aria-hidden="true">
         <div class="tiles"></div>
@@ -101,15 +101,19 @@
           <img src="assets/site-qr.png" alt="QR-код сайта «Ассинтезия города»">
           <strong>assintezia.ru ↗</strong>
         </a>
-        <a class="qr" href="https://assintezia-subway.vercel.app/" target="_blank" rel="noopener">
+        <a class="qr game-option" href="https://assintezia-subway.vercel.app/" target="_blank" rel="noopener">
           <img src="assets/game-qr.png" alt="QR-код игры «Не заплатил»">
-          <strong>Игра «Не заплатил» ↗</strong>
+          <strong>Игра в браузере&nbsp;↗</strong>
+        </a>
+        <a class="qr game-option" href="https://t.me/AssinteziaGame?startapp" target="_blank" rel="noopener">
+          <img src="assets/telegram-qr.png" alt="QR-код игры «Не заплатил» в Telegram через @AssinteziaGame">
+          <strong>Игра в Telegram&nbsp;↗</strong>
         </a>
       </div>
     </section>
   </main>
   <footer class="controls">
-    <button type="button" id="credits">Партнёры фестиваля</button>
+    <button type="button" id="credits">Партнёры и титры</button>
     <div class="pager">
       <button class="tool" id="previous" type="button" aria-label="Предыдущая глава">←</button>
       <output id="position" aria-live="polite">01 / 05</output>
@@ -120,14 +124,18 @@
       <button class="tool fullscreen" id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран">⛶</button>
     </div>
   </footer>
-  <dialog id="partners" aria-label="Партнёры фестиваля">
+  <dialog id="partners" aria-label="Партнёры и титры">
     <form method="dialog"><button class="back">← К докладу</button></form>
+    <section class="sources">
+      <h2>Заставка</h2>
+      <p>Музыка — The Dark Bean, <a href="https://freemusicarchive.org/music/the-dark-bean/single/imboredbutidontreallywanttodoanything-breakcore/" target="_blank" rel="noopener">imboredbutidontreallywanttodoanything (breakcore)</a>. Фрагмент 00:16,55–00:37,93, сведение с репликой из «Туалета-собеседника». <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+      <p>Кот за клавиатурой — slava, <a href="https://commons.wikimedia.org/wiki/File:Cat_keyboard.jpg" target="_blank" rel="noopener">Cat keyboard</a>. В монтаже добавлены подписи и рамка. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></p>
+      <p>Сова — DevEd, <a href="https://commons.wikimedia.org/wiki/File:O_RLY%3F.png" target="_blank" rel="noopener">O RLY?</a> <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></p>
+    </section>
     <div id="partners-list"></div>
   </dialog>
   <dialog id="cut" aria-label="Сделайте один ролик">
-    <audio preload="none" src="assets/rush.wav"></audio>
-    <div class="cut-art" aria-hidden="true"></div>
-    <strong id="command"></strong>
+    <video id="opening" src="assets/intro.mp4" preload="metadata" playsinline controls aria-label="Заставка воркшопа"></video>
     <button class="back" type="button">Пропустить →</button>
   </dialog>
   <dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
@@ -147,9 +155,7 @@
         <button class="action" id="walk-toggle" type="button" hidden>Пройти по карте</button>
         <p id="walk-hint" hidden>Проведите по карте или воспользуйтесь ползунком. Линия тянется к ближайшей уборной и меняет натяжение.</p>
         <a class="viewer-link" id="viewer-link" target="_blank" rel="noopener"></a>
-        <a class="qr" id="game-code" href="https://assintezia-subway.vercel.app/" target="_blank" rel="noopener" hidden>
-          <img src="assets/game-qr.png" alt="QR-код игры"><strong>Играть на телефоне</strong>
-        </a>
+        <div id="game-codes" hidden></div>
         <p class="media-status" id="media-status" role="status"></p>
       </div>
     </div>

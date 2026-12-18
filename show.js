@@ -32,8 +32,6 @@ const works = [
     text: 'Помогите Андрею добежать до бесплатного туалета.',
     poster: 'assets/game-still.png',
     game: 'game/index.html',
-    link: 'https://assintezia-subway.vercel.app/',
-    linkLabel: 'Открыть игру отдельно',
   },
   {
     id: 'process',
@@ -61,6 +59,8 @@ const viewerBody = select('#viewer-body');
 const viewerClose = select('#viewer-close');
 const viewerMedia = select('#viewer-media');
 const viewerLink = select('#viewer-link');
+const gameCodes = select('#game-codes');
+document.querySelectorAll('.finish .game-option').forEach(link => gameCodes.append(link.cloneNode(true)));
 const mediaStatus = select('#media-status');
 const walkToggle = select('#walk-toggle');
 const walkHint = select('#walk-hint');
@@ -163,7 +163,7 @@ function showWork(index, playVideo = false) {
   releaseMedia();
   workIndex = index;
   const work = works[workIndex];
-  select('#game-code').hidden = !work.game;
+  gameCodes.hidden = !work.game;
   select('#viewer-pager').hidden = !films.includes(work);
   dialog.scrollTop = 0;
   select('#viewer-title').textContent = work.title;

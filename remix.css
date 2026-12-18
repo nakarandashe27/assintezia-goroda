@@ -44,24 +44,9 @@
   color: white; background: #1b1b1b;
 }
 #cut[open] { display: grid; place-items: center; }
-#cut button { position: absolute; top: 3vh; right: 3vw; z-index: 3; }
-#cut::before {
-  position: absolute; inset: -20%; content: "";
-  background: repeating-conic-gradient(from 6deg, #cd1417 0deg 10deg, #8b0e11 10deg 20deg);
-}
-.cut-art { position: absolute; inset: 3% 12%; display: grid; place-items: center; }
-.cut-art img { position: absolute; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(12px 14px 0 var(--ink)); }
-#cut[data-layout="1"] .cut-art { inset: -10% 1% 0 34%; transform: rotate(8deg); }
-#cut[data-layout="2"] .cut-art { inset: -9% 29% 0 1%; transform: rotate(-9deg); }
-#command {
-  display: block; position: relative; z-index: 2; transform: rotate(-6deg);
-  font: 900 clamp(42px,11vw,22vh)/.94 Tilda,sans-serif;
-  text-transform: uppercase; text-align: center; letter-spacing: -.035em;
-  -webkit-text-stroke: .07em var(--ink); paint-order: stroke fill;
-  text-shadow: .065em .072em var(--ink);
-}
-#cut[data-layout="1"] #command { transform: rotate(4deg); background: var(--ink); padding: .03em .15em; }
-#cut[data-layout="2"] #command { transform: translateY(15vh) rotate(-4deg); color: var(--red); -webkit-text-stroke-color: white; }
+#cut button { position: absolute; top: 14px; right: 14px; z-index: 3; font-size: 14px; opacity: .25; }
+#cut button:hover, #cut button:focus-visible { opacity: 1; }
+#opening { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: black; }
 @media (prefers-reduced-motion: no-preference) {
   .remix .scene:not([hidden]) h1, .remix .scene:not([hidden]) h2, .remix .shout { animation: punch .27s both; }
   .remix .scene:not([hidden]) .pipeline li { animation: punch .24s both; animation-delay: calc(var(--step,0) * 92ms); }

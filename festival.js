@@ -55,60 +55,9 @@ if (remix) setupCut();
 
 function setupCut() {
   const cut = document.querySelector('#cut');
-  const audio = cut.querySelector('audio');
-  const art = cut.querySelector('.cut-art');
-  const command = document.querySelector('#command');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const shots = [
-    [0, 'Сделайте', 'festival/og-13.png'],
-    [2, 'один', 'festival/og-02.svg'],
-    [4, 'ролик.', 'glass.jpg'],
-    [6, 'Про туалет.', 'mountain.jpg'],
-    [8, 'Идею!', 'arrow.jpg'],
-    [10, 'Сценарий!', 'talk.jpg'],
-    [12, 'Кадры!', 'design.jpg'],
-    [13, 'Голос!', 'glass.jpg'],
-    [14, 'Монтаж!', 'process.jpg'],
-    [16, 'И ещё сайт.', 'festival/og-32.png'],
-    [19, 'И игру.', 'game-still.png'],
-    [22, 'Стоп.', 'festival/og-12.svg'],
-    [24, 'А мы когда', 'festival/og-13.png'],
-    [27, 'начнём', 'leash-full.jpg'],
-    [29, 'ничего', 'festival/og-05.svg'],
-    [30, 'не делать?!', 'festival/og-32.png'],
-  ];
-  const photos = shots.map(([, , src]) => {
-    const img = new Image();
-    img.src = 'assets/' + src;
-    img.alt = '';
-    return img;
-  });
-  let frameId;
-  let previousShot = -1;
-  let started;
-  let silent;
-  function paint() {
-    if (!cut.open) return;
-    const time = silent ? (performance.now() - started) / 1000 : audio.currentTime;
-    if (time >= 12) return finish();
-    const beat = time * 160 / 60;
-    const index = shots.findLastIndex(([start]) => beat >= start);
-    if (index !== previousShot) {
-      previousShot = index;
-      const [, title] = shots[index];
-      command.textContent = title;
-      art.replaceChildren(photos[index]);
-      cut.dataset.layout = String(index % 3);
-      if (!reduced.matches) {
-        command.animate([{scale: '1.23'}, {scale: '.95'}, {scale:'1'}], {duration: 205});
-        art.animate([{scale:'1'}, {scale:'1.14'}], {duration: 650,fill: 'forwards'});
-      }
-    }
-    frameId = requestAnimationFrame(paint);
-  }
+  const movie = document.querySelector('#opening');
   function stop() {
-    cancelAnimationFrame(frameId);
-    audio.pause();
+    movie.pause();
     cut.close();
   }
   function finish() {
@@ -117,20 +66,20 @@ function setupCut() {
   }
   function start() {
     cut.showModal();
-    previousShot = -1;
-    started = performance.now();
-    silent = false;
-    audio.currentTime = 0;
-    audio.play().catch(() => { silent = true; });
-    paint();
+    movie.currentTime = 0;
+    movie.play().catch(() => { movie.controls = true; });
   }
   document.querySelector('#run-cut').addEventListener('click', start);
   document.querySelector('.replay').addEventListener('click', start);
   cut.querySelector('button').addEventListener('click', finish);
-  cut.addEventListener('cancel', event => {
-    event.preventDefault();
-    stop();
+  cut.addEventListener('cancel', stop);
+  cut.addEventListener('keydown', event => {
+    if (event.key === 'PageDown') {
+      event.preventDefault();
+      event.stopPropagation();
+      finish();
+    }
   });
-  audio.addEventListener('ended', finish);
+  movie.addEventListener('ended', finish);
   window.addEventListener('hashchange', () => { if (cut.open) stop(); });
 }
