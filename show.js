@@ -29,7 +29,7 @@ const works = [
     id: 'game',
     title: 'Не заплатил',
     kind: 'Игра',
-    text: 'Помогите Андрею добежать до бесплатного туалета.',
+    text: 'Выберите героя и маршрут. До бесплатного туалета два километра.',
     poster: 'assets/game-still.png',
     game: 'game/index.html',
   },
@@ -60,6 +60,8 @@ const viewerClose = select('#viewer-close');
 const viewerMedia = select('#viewer-media');
 const viewerLink = select('#viewer-link');
 const gameCodes = select('#game-codes');
+const gameSwitch = select('#game-switch');
+const liveGame = select('.finish .browser-game').href;
 document.querySelectorAll('.finish .game-option').forEach(link => gameCodes.append(link.cloneNode(true)));
 const mediaStatus = select('#media-status');
 const walkToggle = select('#walk-toggle');
@@ -149,6 +151,7 @@ function go(offset) {
 }
 
 function releaseMedia() {
+  gameSwitch.onclick = null;
   const video = viewerMedia.querySelector('video');
   if (video) {
     video.pause();
@@ -163,7 +166,7 @@ function showWork(index, playVideo = false) {
   releaseMedia();
   workIndex = index;
   const work = works[workIndex];
-  gameCodes.hidden = !work.game;
+  gameCodes.hidden = gameSwitch.hidden = !work.game;
   select('#viewer-pager').hidden = !films.includes(work);
   dialog.scrollTop = 0;
   select('#viewer-title').textContent = work.title;
@@ -180,8 +183,17 @@ function showWork(index, playVideo = false) {
   if (work.game) {
     const game = document.createElement('iframe');
     game.title = work.title;
-    game.src = work.game;
     game.allowFullscreen = true;
+    function loadGame(reserve) {
+      game.src = reserve ? work.game : liveGame;
+      gameSwitch.textContent = reserve ? 'Онлайн-версия' : 'Резервная версия';
+      select('#viewer-text').textContent = reserve
+        ? 'Помогите Андрею добежать до бесплатного туалета.'
+        : work.text;
+      gameSwitch.onclick = () => loadGame(!reserve);
+    }
+    // A portable copy always starts locally, even on a laptop with flaky Wi-Fi.
+    loadGame(location.protocol === 'file:' || !navigator.onLine);
     viewerMedia.append(game);
     return;
   }

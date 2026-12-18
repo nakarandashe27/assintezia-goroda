@@ -101,7 +101,7 @@
           <img src="assets/site-qr.png" alt="QR-код сайта «Ассинтезия города»">
           <strong>assintezia.ru ↗</strong>
         </a>
-        <a class="qr game-option" href="https://assintezia-subway.vercel.app/" target="_blank" rel="noopener">
+        <a class="qr game-option browser-game" href="https://assintezia-subway.vercel.app/" target="_blank" rel="noopener">
           <img src="assets/game-qr.png" alt="QR-код игры «Не заплатил»">
           <strong>Игра в браузере&nbsp;↗</strong>
         </a>
@@ -141,6 +141,7 @@
   <dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
     <div class="viewer-bar">
       <button class="back" id="viewer-close" type="button" autofocus><span aria-hidden="true">←</span> К докладу</button>
+      <button type="button" class="viewer-link" id="game-switch" hidden>Резервная версия</button>
       <div class="viewer-pager" id="viewer-pager" role="group" aria-label="Другие работы">
         <button class="tool" id="viewer-prev" type="button" aria-label="Предыдущая работа">←</button>
         <button class="tool" id="viewer-next" type="button" aria-label="Следующая работа">→</button>
