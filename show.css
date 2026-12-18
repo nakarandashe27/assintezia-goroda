@@ -9,6 +9,27 @@
   src: url("assets/festival/Stolz.woff") format("woff");
   font-display: swap;
 }
+@font-face {
+  font-family: WorkshopCover;
+  src: url("assets/festival/cover-medium.woff") format("woff");
+  font-display: swap;
+}
+/* The festival's first slide stays at 16:9, including its original photo window. */
+body:has(> #cover:not([hidden])) > :is(header,main,footer) { display: none; }
+#cover {
+  display: grid; place-items: center; height: 100dvh;
+  background: #100d0d; text-decoration: none; color: white;
+}
+.cover-sheet {
+  display: block; position: relative; width: min(100vw, 177.77778dvh);
+  aspect-ratio: 16 / 9; container-type: inline-size;
+  background: url("assets/festival/workshop-cover.jpg") center / 100% 100% no-repeat;
+  font: normal 1em/1.2 WorkshopCover, Stolz, sans-serif;
+}
+.cover-sheet > * { position: absolute; }
+.cover-photo { left: 5.202%; bottom: 0; width: 28.542%; height: 35.927%; object-fit: cover; }
+.cover-byline { left: 48.56%; top: 22.65%; font-size: 1.875cqw; line-height: 1.24; }
+.cover-name { left: 48.45%; top: 34.2%; font-size: 3.75cqw; white-space: nowrap; }
 :root {
   --ink: #1b1b1b;
   --paper: #fff;

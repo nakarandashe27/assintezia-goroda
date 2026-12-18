@@ -46,6 +46,7 @@ const works = [
 ];
 
 const select = selector => document.querySelector(selector);
+const cover = select('#cover');
 const scenes = [...document.querySelectorAll('.scene')];
 const routes = [...document.querySelectorAll('.route a')];
 const previous = select('#previous');
@@ -114,6 +115,7 @@ if (remix) {
 
 function showScene() {
   const hash = location.hash.slice(1);
+  cover.hidden = Boolean(hash && hash !== 'cover');
   const beat = beats.indexOf(hash);
   const index = scenes.findIndex(scene => scene.id === (beat >= 0 ? 'people' : hash));
   const target = Math.max(0, index);
@@ -130,7 +132,7 @@ function showScene() {
     if (i === target) link.setAttribute('aria-current', 'step');
     else link.removeAttribute('aria-current');
   });
-  previous.disabled = target === 0;
+  previous.disabled = !cover.hidden;
   following.disabled = target === scenes.length - 1;
   select('#position').value = '0' + (target + 1) + ' / 0' + scenes.length;
   window.scrollTo(0, 0);
@@ -139,9 +141,9 @@ function showScene() {
 }
 
 function go(offset) {
-  const route = remix ? ['start', 'work', 'reel', ...beats, 'next'] : scenes.map(scene => scene.id);
-  const position = route.indexOf(location.hash.slice(1));
-  const destination = route[(position < 0 ? sceneIndex : position) + offset];
+  const route = remix ? ['cover', 'start', 'work', 'reel', ...beats, 'next'] : ['cover', ...scenes.map(scene => scene.id)];
+  const position = route.indexOf(location.hash.slice(1) || 'cover');
+  const destination = route[(position < 0 ? 1 : position) + offset];
   if (!destination) return;
   if (destination === 'deep' && offset > 0) {
     splash.currentTime = 0;
@@ -369,7 +371,10 @@ document.addEventListener('fullscreenchange', () => {
 document.addEventListener('keydown', event => {
   if (document.querySelector('#cut[open], #partners[open]')) return;
   if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('video, input')) return;
-  if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+  if (!cover.hidden && ['Enter', ' '].includes(event.key)) {
+    event.preventDefault();
+    go(1);
+  } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
     event.preventDefault();
     if (dialog.open) stepFilm(-1);
     else go(-1);
